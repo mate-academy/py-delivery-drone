@@ -24,7 +24,7 @@ class BaseRobot:
     def go_right(self, step: int = 1) -> None:
         self.coords[0] += step
 
-    def get_info(self) -> None:
+    def get_info(self) -> str:
         return f"Robot: {self.name}, Weight: {self.weight}"
 
 
@@ -33,9 +33,11 @@ class FlyingRobot(BaseRobot):
                  name: str,
                  weight: int,
                  coords: list[int] | None = None) -> None:
+        if coords is None:
+            coords = [0, 0, 0]
+        elif (len(coords) == 2):
+            coords = coords + [0]
         super().__init__(name, weight, coords)
-        if (len(self.coords) == 2):
-            self.coords.append(0)
 
     def go_up(self, step: int = 1) -> None:
         self.coords[2] += step
@@ -49,16 +51,19 @@ class DeliveryDrone(FlyingRobot):
                  name: str,
                  weight: int,
                  max_load_weight: int,
-                 current_load: Cargo | None,
+                 current_load: Cargo | None = None,
                  coords: list | None = None) -> None:
         super().__init__(name, weight, coords)
         self.max_load_weight = max_load_weight
-        self.current_load = current_load
+        self.current_load = None
+        self.hook_load(current_load)
 
     def hook_load(self, cargo: Cargo) -> None:
-        if (cargo.weight <= self.max_load_weight
-                and self.current_load is None):
-            self.current_load = cargo
+        if (cargo is not None and cargo.weight <= self.max_load_weight):
+            if not self.current_load:
+                self.current_load = cargo
+        else:
+            self.current_load = None
 
     def unhook_load(self) -> None:
         self.current_load = None
