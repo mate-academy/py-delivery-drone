@@ -38,9 +38,10 @@ class FlyingRobot(BaseRobot):
             weight: float,
             coords: list[int] | None = None
     ) -> None:
-        super().__init__(name, weight, coords)
-        if len(self.coords) != 3:
-            self.coords.append(0)
+        flying_coords = [0, 0, 0] if coords is None else coords
+        if len(flying_coords) == 2:
+            flying_coords = flying_coords + [0]
+        super().__init__(name, weight, flying_coords)
 
     def go_up(self, step: int = 1) -> None:
         self.coords[2] += step
