@@ -4,22 +4,27 @@ class Cargo:
 
 
 class BaseRobot:
-    def __init__(self, name: str, weight: int, coords: list = None) -> None:
+    def __init__(
+            self,
+            name: str,
+            weight: int,
+            coords: list | None = None
+    ) -> None:
         self.weight = weight
         self.name = name
         self.coords = coords if coords else [0, 0]
 
-    def go_forward(self, number: int = 1) -> None:
-        self.coords[1] += number
+    def go_forward(self, step: int = 1) -> None:
+        self.coords[1] += step
 
-    def go_back(self, number: int = 1) -> None:
-        self.coords[1] -= number
+    def go_back(self, step: int = 1) -> None:
+        self.coords[1] -= step
 
-    def go_left(self, number: int = 1) -> None:
-        self.coords[0] -= number
+    def go_left(self, step: int = 1) -> None:
+        self.coords[0] -= step
 
-    def go_right(self, number: int = 1) -> None:
-        self.coords[0] += number
+    def go_right(self, step: int = 1) -> None:
+        self.coords[0] += step
 
     def get_info(self) -> str:
         return f"Robot: {self.name}, Weight: {self.weight}"
@@ -29,11 +34,11 @@ class FlyingRobot(BaseRobot):
     def __init__(self, name: str, weight: int, coords: list = None) -> None:
         super().__init__(name, weight, coords if coords else [0, 0, 0])
 
-    def go_up(self, number: int = 1) -> None:
-        self.coords[2] += number
+    def go_up(self, step: int = 1) -> None:
+        self.coords[2] += step
 
-    def go_down(self, number: int = 1) -> None:
-        self.coords[2] -= number
+    def go_down(self, step: int = 1) -> None:
+        self.coords[2] -= step
 
 
 class DeliveryDrone(FlyingRobot):
@@ -48,9 +53,11 @@ class DeliveryDrone(FlyingRobot):
 
         super().__init__(name, weight, coords)
         self.max_load_weight = max_load_weight
-        self.current_load = current_load
+        self.current_load = None
+        if current_load:
+            self.hook_load(current_load)
 
-    def hook_load(self, cargo: int) -> None:
+    def hook_load(self, cargo: Cargo) -> None:
         if not self.current_load and cargo.weight <= self.max_load_weight:
             self.current_load = cargo
 
