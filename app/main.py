@@ -58,8 +58,8 @@ class DeliveryDrone(FlyingRobot):
             self,
             name: str,
             weight: Union[int, float],
-            max_load_weight: Union[int, float],
             coords: Optional[list[Union[int, float]]] = None,
+            max_load_weight: Union[int, float] = 0,
             current_load: Optional[Cargo] = None
     ) -> None:
         super().__init__(
