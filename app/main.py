@@ -5,17 +5,17 @@ class BaseRobot:
         self.weight = weight
         self.coords = coords if coords is not None else [0, 0]
 
-    def go_forward(self, steps: int = 1) -> None:
-        self.coords[1] = self.coords[1] + steps
+    def go_forward(self, step: int = 1) -> None:
+        self.coords[1] = self.coords[1] + step
 
-    def go_back(self, steps: int = 1) -> None:
-        self.coords[1] -= steps
+    def go_back(self, step: int = 1) -> None:
+        self.coords[1] -= step
 
-    def go_right(self, steps: int = 1) -> None:
-        self.coords[0] += steps
+    def go_right(self, step: int = 1) -> None:
+        self.coords[0] += step
 
-    def go_left(self, steps: int = 1) -> None:
-        self.coords[0] -= steps
+    def go_left(self, step: int = 1) -> None:
+        self.coords[0] -= step
 
     def get_info(self) -> str:
         return f"Robot: {self.name}, Weight: {self.weight}"
@@ -24,7 +24,7 @@ class BaseRobot:
 class FlyingRobot(BaseRobot):
     def __init__(self, name: str, weight: int,
                  coords: list | None = None) -> None:
-        super().__init__(name=name, weight=weight, coords=coords)
+        super().__init__(name=name, weight=weight)
         self.coords = coords if coords is not None else [0, 0, 0]
 
     def go_up(self, steps: int = 1) -> None:
@@ -33,10 +33,16 @@ class FlyingRobot(BaseRobot):
     def go_down(self, steps: int = 1) -> None:
         self.coords[2] = self.coords[2] - steps
 
+class Cargo:
+    def __init__(self, weight: int) -> None:
+        self.weight = weight
 
 class DeliveryDrone(FlyingRobot):
-    def __init__(self, name: str, weight: int,
-                 coords: list = [0, 0, 0], max_load_weight: int = 0,
+    def __init__(self,
+                 name: str,
+                 weight: int,
+                 coords: list = None,
+                 max_load_weight: int = 0,
                  current_load: Cargo | None = None) -> None:
         super().__init__(name=name, weight=weight, coords=coords)
         self.max_load_weight = max_load_weight
@@ -54,6 +60,3 @@ class DeliveryDrone(FlyingRobot):
         self.current_load = None
 
 
-class Cargo:
-    def __init__(self, weight: int) -> None:
-        self.weight = weight
