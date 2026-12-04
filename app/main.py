@@ -1,5 +1,6 @@
 class BaseRobot:
-    def __init__(self, name: str, weight: int, coords: list | None = None) -> None:
+    def __init__(self, name: str, weight: int,
+                 coords: list | None = None) -> None:
         self.name = name
         self.weight = weight
         self.coords = coords if coords is not None else [0, 0]
@@ -21,7 +22,8 @@ class BaseRobot:
 
 
 class FlyingRobot(BaseRobot):
-    def __init__(self, name: str, weight: int, coords: list | None = None) -> None:
+    def __init__(self, name: str, weight: int,
+                 coords: list | None = None) -> None:
         super().__init__(name=name, weight=weight, coords=coords)
         self.coords = coords if coords is not None else [0, 0, 0]
 
@@ -33,7 +35,8 @@ class FlyingRobot(BaseRobot):
 
 
 class DeliveryDrone(FlyingRobot):
-    def __init__(self, name: str, weight: int, coords: list = [0, 0, 0], max_load_weight: int = 0,
+    def __init__(self, name: str, weight: int,
+                 coords: list = [0, 0, 0], max_load_weight: int = 0,
                  current_load: Cargo | None = None) -> None:
         super().__init__(name=name, weight=weight, coords=coords)
         self.max_load_weight = max_load_weight
