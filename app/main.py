@@ -2,7 +2,7 @@ class Cargo:
     def __init__(self, weight: int) -> None:
         self.weight = weight
 
- class BaseRobot:
+class BaseRobot:
     def __init__(
         self,
         name: str,
@@ -36,11 +36,10 @@ class FlyingRobot(BaseRobot):
         weight: int,
         coords: list[int] | None = None,
     ) -> None:
-        super().__init__(
-            name,
-            weight,
-            coords if coords is not None else [0, 0, 0],
-        )
+        if coords is None:
+            coords = [0, 0, 0]
+
+        super().__init__(name, weight, coords)
 
     def go_up(self, step: int = 1) -> None:
         self.coords[2] += step
