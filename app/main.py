@@ -1,6 +1,3 @@
-from typing import Self
-
-
 class Cargo:
     def __init__(self, weight: int) -> None:
         self.weight = weight
@@ -71,6 +68,5 @@ class DeliveryDrone(FlyingRobot):
                 and cargo_weight.weight <= self.max_load_weight):
             self.current_load = cargo_weight
 
-    def unhook_load(self) -> Self:
+    def unhook_load(self) -> None:
         self.current_load = None
-        return self
