@@ -2,18 +2,13 @@
 from __future__ import annotations
 
 
-class Cargo:
-    def __init__(self, weight: int) -> None:
-        self.weight = weight
-
-
 class BaseRobot:
 
     def __init__(
-            self,
-            name: str,
-            weight: int,
-            coords: list | None = None
+        self,
+        name: str,
+        weight: int,
+        coords: list | None = None
     ) -> None:
         self.name = name
         self.weight = weight
@@ -38,11 +33,12 @@ class BaseRobot:
 class FlyingRobot(BaseRobot):
 
     def __init__(
-            self,
-            name: str,
-            weight: int,
-            coords: list | None = None
+        self,
+        name: str,
+        weight: int,
+        coords: list | None = None
     ) -> None:
+
         super().__init__(name, weight, coords or [0, 0, 0])
 
     def go_up(self, step: int = 1) -> None:
@@ -55,24 +51,28 @@ class FlyingRobot(BaseRobot):
 class DeliveryDrone(FlyingRobot):
 
     def __init__(
-            self,
-            name: str,
-            weight: int,
-            max_load_weight: int,
-            current_load: None | Cargo = None,
-            coords: list = [0, 0, 0]
+        self,
+        name: str,
+        weight: int,
+        max_load_weight: int,
+        current_load: None | Cargo = None,
+        coords: list | None = None
     ) -> None:
 
-        super().__init__(name, weight, coords)
+        super().__init__(name, weight, coords or [0, 0, 0])
         self.max_load_weight = max_load_weight
         self.current_load = None
         if isinstance(current_load, Cargo):
             self.hook_load(current_load)
 
-    def hook_load(self, cargo: Cargo) -> None:
+    def hook_load(self, cargo: Cargo) -> None :
         if self.current_load is None and cargo.weight <= self.max_load_weight:
             self.current_load = cargo
 
-    def unhook_load(self) -> None:
+    def unhook_load(self) -> None :
         self.current_load = None
-# write your code here
+
+
+class Cargo:
+    def __init__(self, weight: int) -> None:
+        self.weight = weight
