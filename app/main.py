@@ -40,10 +40,17 @@ class FlyingRobot(BaseRobot):
         weight: Union[int, float],
         coords: Optional[list[Union[int, float]]] = None,
     ) -> None:
+        if coords is None:
+            resolved_coords = [0, 0, 0]
+        elif len(coords) == 2:
+            resolved_coords = [*coords, 0]
+        else:
+            resolved_coords = coords
+
         super().__init__(
             name=name,
             weight=weight,
-            coords=[0, 0, 0] if coords is None else coords,
+            coords=resolved_coords,
         )
 
     def go_up(self, step: Union[int, float] = 1) -> None:
