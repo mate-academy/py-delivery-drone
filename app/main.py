@@ -1,23 +1,24 @@
-class Cargo:
-    def __init__(self, weight: float, destination: str) -> None:
-        self.weight = weight
-        self.destination = destination
+class Vehicle:
+    def __init__(self, brand: str, max_speed: int) -> None:
+        self.brand = brand
+        self.max_speed = max_speed
 
-    def deliver(self) -> None:
-        print(f"Delivering cargo to {self.destination}.")
+    def drive(self) -> None:
+        print(f"{self.brand} is driving at {self.max_speed} km/h")
 
 
-class Flying:
-    def __init__(self, max_altitude: float) -> None:
+class Aircraft:
+    def __init__(self, brand: str, max_altitude: int) -> None:
+        self.brand = brand
         self.max_altitude = max_altitude
 
     def fly(self) -> None:
-        print(f"Flying at altitude {self.max_altitude}.")
+        print(f"{self.brand} is flying at {self.max_altitude} m")
 
 
-class DeliveryDrone(Cargo, Flying):
+class DeliveryDrone(Vehicle, Aircraft):
     def __init__(
-        self, weight: float, destination: str, max_altitude: float
+        self, brand: str, max_speed: int, max_altitude: int
     ) -> None:
-        Cargo.__init__(self, weight, destination)
-        Flying.__init__(self, max_altitude)
+        Vehicle.__init__(self, brand, max_speed)
+        Aircraft.__init__(self, brand, max_altitude)
