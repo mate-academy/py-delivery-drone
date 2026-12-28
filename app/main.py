@@ -1,4 +1,7 @@
+
 from __future__ import annotations
+
+from app.cargo import Cargo
 
 
 class BaseRobot:
