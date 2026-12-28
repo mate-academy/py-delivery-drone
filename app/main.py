@@ -1,10 +1,12 @@
+from __future__ import annotations
+
 
 class BaseRobot:
     def __init__(
         self,
         name: str,
         weight: int,
-        coords: list = None
+        coords: list | None = None
     ) -> None:
         self.name = name
         self.weight = weight
@@ -31,7 +33,7 @@ class FlyingRobot(BaseRobot):
         self,
         name: str,
         weight: int,
-        coords: list = None
+        coords: list | None = None
     ) -> None:
         if coords is None:
             coords = [0, 0, 0]
@@ -50,9 +52,9 @@ class DeliveryDrone(FlyingRobot):
         self,
         name: str,
         weight: int,
-        coords: list = None,
+        coords: list | None = None,
         max_load_weight: int = 0,
-        current_load=None
+        current_load: Cargo | None = None
     ) -> None:
         super().__init__(name, weight, coords)
         self.max_load_weight = max_load_weight
@@ -61,7 +63,7 @@ class DeliveryDrone(FlyingRobot):
         if current_load is not None:
             self.hook_load(current_load)
 
-    def hook_load(self, cargo) -> None:
+    def hook_load(self, cargo: Cargo) -> None:
         if (
             self.current_load is None
             and cargo.weight <= self.max_load_weight
