@@ -83,5 +83,4 @@ class DeliveryDrone(FlyingRobot):
             self.current_load = cargo
 
     def unhook_load(self) -> None:
-        self.current_load = None
-        
+        self.current_load = None 
